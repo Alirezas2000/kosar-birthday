@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تولدت مبارک کوثر عزیزم 💖</title>
+    <!-- بارگذاری تیلویند برای طراحی واکنش‌گرا -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت فارسی وزیرمتن و لاله زار برای زیبایی متن‌ها -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- کتابخانه کنفتی برای جشن و شادی هنگام باز شدن نامه -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* تنظیمات پایه و فونت‌ها */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at top left, #fff0f5 0%, #ffe4ec 45%, #ffd1e0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-display {
+            font-family: 'Lalezar', 'Vazirmatn', cursive;
+        }
+
+        /* انیمیشن قلب‌های شناور در پس‌زمینه */
+        .floating-hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 105, 180, 0.25);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* استایل‌های سه‌بعدی پاکت نامه */
+        .envelope-wrapper {
+            perspective: 1200px;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-wrapper:not(.open):hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .envelope {
+            position: relative;
+            width: 310px;
+            height: 210px;
+            background: linear-gradient(135deg, #ff85a2 0%, #ff5c8a 100%);
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 20px 45px rgba(216, 27, 96, 0.28), 0 8px 16px rgba(255, 105, 180, 0.2);
+            cursor: pointer;
+            transition: all 0.6s ease;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 370px;
+                height: 245px;
+            }
+        }
+
+        /* جیب‌های کناری و پایینی پاکت نامه برای ایجاد حس عمق واقعی */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 0 0 18px 18px;
+            overflow: hidden;
+        }
+
+        /* مثلث چپ پاکت */
+        .pocket-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 105px solid transparent;
+            border-bottom: 105px solid transparent;
+            border-left: 165px solid #ff9ebb;
+        }
+
+        /* مثلث راست پاکت */
+        .pocket-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 105px solid transparent;
+            border-bottom: 105px solid transparent;
+            border-right: 165px solid #ff8fab;
+        }
+
+        /* مثلث پایین پاکت */
+        .pocket-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-bottom: 120px solid #ffb3c6;
+            filter: drop-shadow(0 -3px 6px rgba(194, 24, 91, 0.12));
+        }
+
+        @media (min-width: 640px) {
+            .pocket-left {
+                border-top-width: 122.5px;
+                border-bottom-width: 122.5px;
+                border-left-width: 195px;
+            }
+            .pocket-right {
+                border-top-width: 122.5px;
+                border-bottom-width: 122.5px;
+                border-right-width: 195px;
+            }
+            .pocket-bottom {
+                border-left-width: 185px;
+                border-right-width: 185px;
+                border-bottom-width: 140px;
+            }
+        }
+
+        /* درب بالایی پاکت نامه (Flap) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-top: 125px solid #ff7096;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+            z-index: 4;
+            filter: drop-shadow(0 4px 8px rgba(180, 20, 80, 0.2));
+        }
+
+        @media (min-width: 640px) {
+            .envelope-flap {
+                border-left-width: 185px;
+                border-right-width: 185px;
+                border-top-width: 145px;
+            }
+        }
+
+        /* حالت باز شدن درب پاکت */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* مهر مومی قلبی شکل روی پاکت */
+        .wax-seal {
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle at 30% 30%, #ff2a6d, #c9184a);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(164, 19, 60, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            border: 3px solid #ff758f;
+            transition: all 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            animation: pulseSeal 2s infinite;
+        }
+
+        @media (min-width: 640px) {
+            .wax-seal {
+                top: 112px;
+                width: 66px;
+                height: 66px;
+            }
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0) rotate(45deg);
+            pointer-events: none;
+        }
+
+        /* کاغذ نامه داخل پاکت (حالت اولیه مخفی داخل پاکت) */
+        .letter-preview {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            height: 82%;
+            background: #fffafb;
+            border-radius: 12px;
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 18px;
+        }
+
+        .envelope-wrapper.open .letter-preview {
+            transform: translate(-50%, -95px);
+        }
+
+        /* کارت نامه اصلی که به زیبایی در مرکز صفحه باز و بزرگ می‌شود */
+        .full-letter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(255, 228, 236, 0.65);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .full-letter-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+            border: 2px solid #ffb3c6;
+            box-shadow: 0 25px 60px rgba(216, 27, 96, 0.22), 0 0 0 8px rgba(255, 255, 255, 0.6);
+            transform: translateY(60px) scale(0.85);
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .full-letter-overlay.active .letter-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* طرح خطوط ظریف کاغذ نامه */
+        .paper-lines {
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(255, 182, 193, 0.25) 32px
+            );
+        }
+
+        /* انیمیشن متن راهنما زیر پاکت */
+        .hint-bounce {
+            animation: softBounce 2.2s infinite ease-in-out;
+        }
+
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen text-pink-950 relative">
+
+    <!-- پس‌زمینه قلب‌های شناور -->
+    <div id="heartsContainer" class="floating-hearts-bg" aria-hidden="true"></div>
+
+    <!-- هدر ظریف بالا -->
+    <header class="w-full pt-6 px-4 text-center z-10">
+        <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-md px-4 py-1.5 rounded-full border border-pink-200 shadow-sm">
+            <span class="text-pink-500 animate-pulse">✨</span>
+            <span class="text-xs sm:text-sm font-medium text-pink-700">یک سورپرایز ویژه برای تو</span>
+            <span class="text-pink-500 animate-pulse">✨</span>
+        </div>
+    </header>
+
+    <!-- بخش مرکزی: پاکت نامه تعاملی -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 py-8 z-10">
+        
+        <!-- کانتینر پاکت نامه -->
+        <div id="envelopeWrapper" class="envelope-wrapper relative mt-8 mb-6" role="button" tabindex="0" aria-label="باز کردن پاکت نامه تولد">
+            <div class="envelope">
+                <!-- درب بالایی پاکت -->
+                <div class="envelope-flap"></div>
+
+                <!-- کاغذ پیش‌نمایش داخل پاکت که هنگام باز شدن به بالا می‌لغزد -->
+                <div class="letter-preview border border-pink-100">
+                    <div class="w-10 h-1 bg-pink-200 rounded-full mb-2"></div>
+                    <p class="font-display text-pink-600 text-lg">تولدت مبارک عشقم ❤️</p>
+                </div>
+
+                <!-- بدنه و جیب‌های پاکت -->
+                <div class="envelope-pocket">
+                    <div class="pocket-left"></div>
+                    <div class="pocket-right"></div>
+                    <div class="pocket-bottom"></div>
+                </div>
+
+                <!-- مهر قلبی وسط پاکت -->
+                <div class="wax-seal" title="کلیک کن">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- متن راهنمای زیر پاکت نامه طبق درخواست -->
+        <div id="promptText" class="hint-bounce mt-4 text-center">
+            <button id="openBtn" type="button" class="group inline-flex items-center gap-2.5 bg-white/85 hover:bg-white text-pink-700 font-bold text-base sm:text-lg px-6 py-3 rounded-2xl shadow-md hover:shadow-lg border border-pink-200 transition-all duration-300 cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
+                <span>روی پاکت نامه بزن</span>
+                <svg class="w-5 h-5 text-pink-500 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11l7-7 7 7M5 19l7-7 7 7"></path>
+                </svg>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- مودال/کارت نامه باز شده در مرکز صفحه -->
+    <div id="letterOverlay" class="full-letter-overlay" aria-hidden="true">
+        <div class="letter-card w-full max-w-md sm:max-w-lg rounded-3xl p-6 sm:p-10 text-center relative">
+            
+            <!-- تزئینات گوشه کارت -->
+            <div class="absolute top-3 right-3 text-pink-300 opacity-70">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <div class="absolute top-3 left-3 text-pink-300 opacity-70">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <!-- آیکون تاج / قلب بالای نامه -->
+            <div class="mx-auto w-16 h-16 bg-gradient-to-tr from-pink-500 to-rose-400 rounded-2xl rotate-3 flex items-center justify-center shadow-lg shadow-pink-300/50 mb-5">
+                <span class="text-3xl -rotate-3">🎂</span>
+            </div>
+
+            <!-- تیتر اصلی درخواست شده -->
+            <h1 class="font-display text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 mb-3 tracking-wide leading-relaxed">
+                تولدت مبارک عشقم
+            </h1>
+
+            <!-- خطاب به کوثر -->
+            <div class="inline-block bg-pink-100/80 text-pink-800 font-bold px-4 py-1 rounded-full text-sm sm:text-base mb-5 border border-pink-200">
+                کوثر عزیزم 💖
+            </div>
+
+            <!-- متن عاشقانه داخل کاغذ -->
+            <div class="paper-lines bg-white/60 rounded-2xl p-4 sm:p-5 border border-pink-100 text-gray-700 text-sm sm:text-base leading-8 mb-6 font-medium">
+                <p>
+                    امروز قشنگ‌ترین روز دنیاست چون روزیه که تو به دنیا اومدی و دنیای منو با لبخندت روشن کردی. 
+                    برات آرزوی بهترین لحظه‌ها، سلامتی و شادی‌های بی‌پایان دارم. 
+                    همیشه کنارتم و بی‌نهایت دوستت دارم! 🌸✨
+                </p>
+            </div>
+
+            <!-- امضای پایین نامه طبق درخواست -->
+            <div class="flex flex-col items-center justify-center border-t border-pink-200/70 pt-4">
+                <p class="text-pink-700 font-extrabold text-lg sm:text-xl tracking-wide flex items-center gap-2">
+                    <span>با عشق از طرف</span>
+                    <span class="font-sans bg-gradient-to-r from-pink-600 to-rose-500 text-white px-3 py-0.5 rounded-xl shadow-sm text-base sm:text-lg" dir="ltr">
+                        A.s
+                    </span>
+                </p>
+            </div>
+
+            <!-- دکمه بستن و برگرداندن نامه به پاکت -->
+            <button id="closeLetterBtn" type="button" class="mt-6 inline-flex items-center gap-1.5 text-xs sm:text-sm text-pink-500 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-4 py-2 rounded-xl transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                <span>بستن نامه</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- فوتر پایین صفحه با لینک DEV TEAM -->
+    <footer class="w-full py-4 px-4 text-center z-10 mt-auto">
+        <div class="inline-block bg-white/65 backdrop-blur-sm px-5 py-2 rounded-2xl border border-pink-200/70 shadow-sm">
+            <p class="text-xs sm:text-sm text-pink-900/80 font-medium">
+                ساخت شده توسط 
+                <a href="https://www.dev-team26.ir/" target="_blank" rel="noopener noreferrer" class="font-sans font-extrabold text-pink-600 hover:text-rose-600 underline decoration-pink-300 underline-offset-4 transition-colors">
+                    DEV TEAM
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const openBtn = document.getElementById('openBtn');
+            const letterOverlay = document.getElementById('letterOverlay');
+            const closeLetterBtn = document.getElementById('closeLetterBtn');
+            const heartsContainer = document.getElementById('heartsContainer');
+
+            let isOpen = false;
+
+            // تولید قلب‌های شناور در پس‌زمینه برای ایجاد حس لطیف و عاشقانه
+            function createBackgroundHearts() {
+                const heartSymbols = ['❤', '💖', '💕', '🌸', '✨'];
+                const totalHearts = 18;
+
+                for (let i = 0; i < totalHearts; i++) {
+                    const heart = document.createElement('span');
+                    heart.classList.add('bg-heart');
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    
+                    const leftPos = Math.random() * 100;
+                    const size = Math.random() * 18 + 14; // 14px تا 32px
+                    const duration = Math.random() * 8 + 9; // 9s تا 17s
+                    const delay = Math.random() * 10;
+
+                    heart.style.left = `${leftPos}%`;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.animationDuration = `${duration}s`;
+                    heart.style.animationDelay = `-${delay}s`;
+
+                    heartsContainer.appendChild(heart);
+                }
+            }
+
+            // افکت شادی و کاغذ رنگی صورتی هنگام باز شدن نامه
+            function triggerBirthdayConfetti() {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 75,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#ff69b4', '#ff1493', '#ffb6c1', '#ffd700', '#ffffff']
+                    });
+                }
+            }
+
+            // تابع باز کردن پاکت و نمایش نامه
+            function openEnvelope() {
+                if (isOpen) return;
+                isOpen = true;
+
+                // مرحله اول: باز شدن درب پاکت و بالا آمدن کاغذ
+                envelopeWrapper.classList.add('open');
+
+                // مرحله دوم: نمایش کامل کاغذ نامه در مرکز صفحه با کمی مکث برای دیدن انیمیشن پاکت
+                setTimeout(() => {
+                    letterOverlay.classList.add('active');
+                    letterOverlay.setAttribute('aria-hidden', 'false');
+                    triggerBirthdayConfetti();
+                }, 650);
+            }
+
+            // تابع بستن نامه و برگرداندن پاکت به حالت اولیه
+            function closeEnvelope() {
+                letterOverlay.classList.remove('active');
+                letterOverlay.setAttribute('aria-hidden', 'true');
+
+                setTimeout(() => {
+                    envelopeWrapper.classList.remove('open');
+                    isOpen = false;
+                }, 350);
+            }
+
+            // رویدادهای کلیک و لمس
+            envelopeWrapper.addEventListener('click', openEnvelope);
+            openBtn.addEventListener('click', openEnvelope);
+            
+            // پشتیبانی از کلید Enter یا Space برای دسترسی‌پذیری
+            envelopeWrapper.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+
+            closeLetterBtn.addEventListener('click', closeEnvelope);
+
+            // بستن نامه با کلیک روی فضای بیرونی کارت
+            letterOverlay.addEventListener('click', (e) => {
+                if (e.target === letterOverlay) {
+                    closeEnvelope();
+                }
+            });
+
+            createBackgroundHearts();
+        });
+    </script>
+</body>
+</html>
